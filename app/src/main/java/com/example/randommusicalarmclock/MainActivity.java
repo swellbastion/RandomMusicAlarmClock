@@ -107,6 +107,15 @@ public class MainActivity extends Activity {
         });
         root.addView(addButton, matchWrapWithBottom(dp(18)));
 
+        Button stopAlarmsButton = dangerButton("Stop Alarms");
+        stopAlarmsButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                stopActiveAlarms();
+            }
+        });
+        root.addView(stopAlarmsButton, matchWrapWithBottom(dp(18)));
+
         TextView listTitle = new TextView(this);
         listTitle.setText("Alarm times");
         listTitle.setTextSize(20);
@@ -178,6 +187,11 @@ public class MainActivity extends Activity {
     private void removeTime(int minuteOfDay) {
         alarmMinutes.remove(Integer.valueOf(minuteOfDay));
         saveAndReschedule();
+    }
+
+    private void stopActiveAlarms() {
+        stopService(new Intent(this, AlarmPlaybackService.class));
+        Toast.makeText(this, "Stopped active alarms.", Toast.LENGTH_SHORT).show();
     }
 
     private void saveAndReschedule() {
@@ -261,6 +275,16 @@ public class MainActivity extends Activity {
         button.setAllCaps(false);
         button.setTextColor(Color.rgb(15, 118, 110));
         button.setTextSize(14);
+        return button;
+    }
+
+    private Button dangerButton(String label) {
+        Button button = new Button(this);
+        button.setText(label);
+        button.setAllCaps(false);
+        button.setTextColor(Color.WHITE);
+        button.setTextSize(16);
+        button.setBackgroundColor(Color.rgb(185, 28, 28));
         return button;
     }
 
