@@ -25,7 +25,8 @@ public class MainActivity extends Activity {
     private static final int REQUEST_IMPORT_ZIP = 10;
     private static final int REQUEST_POST_NOTIFICATIONS = 11;
 
-    private TextView statusText;
+    private TextView statusText1;
+    private TextView statusText2;
     private LinearLayout alarmList;
     private TimePicker timePicker;
     private List<Integer> alarmMinutes;
@@ -79,11 +80,17 @@ public class MainActivity extends Activity {
         title.setTypeface(null, android.graphics.Typeface.BOLD);
         root.addView(title, matchWrap());
 
-        statusText = new TextView(this);
-        statusText.setTextSize(16);
-        statusText.setTextColor(Color.rgb(51, 65, 85));
-        statusText.setPadding(0, dp(10), 0, dp(18));
-        root.addView(statusText, matchWrap());
+        statusText1 = new TextView(this);
+        statusText1.setTextSize(16);
+        statusText1.setTextColor(Color.rgb(51, 65, 85));
+        statusText1.setPadding(0, dp(10), 0, dp(4));
+        root.addView(statusText1, matchWrap());
+
+        statusText2 = new TextView(this);
+        statusText2.setTextSize(16);
+        statusText2.setTextColor(Color.rgb(51, 65, 85));
+        statusText2.setPadding(0, dp(0), 0, dp(18));
+        root.addView(statusText2, matchWrap());
 
         Button importButton = primaryButton("Import ZIP of MP3s");
         importButton.setOnClickListener(new View.OnClickListener() {
@@ -202,7 +209,7 @@ public class MainActivity extends Activity {
     }
 
     private void refreshUi() {
-        if (statusText == null || alarmList == null) {
+        if (statusText1 == null  || statusText2 == null || alarmList == null) {
             return;
         }
 
@@ -210,10 +217,11 @@ public class MainActivity extends Activity {
         String alarmStatus = AlarmScheduler.canScheduleExactAlarms(this)
                 ? "✅Exact daily alarms are enabled."
                 : "⚠️Exact alarm permission is needed for reliable alarm times.";
-        statusText.setText((trackCount == 0 ? "⚠️" : "✅") +
-                            trackCount +
-                            " MP3 file(s) imported. " +
-                            alarmStatus);
+        String musicImportStatus = (trackCount == 0 ? "⚠️" : "✅") +
+                                    trackCount +
+                                    " MP3 file(s) imported. ";
+        statusText1.setText(musicImportStatus);
+        statusText2.setText(alarmStatus);
 
         alarmMinutes = new ArrayList<>(AlarmStore.getAlarmMinutes(this));
         alarmList.removeAllViews();
