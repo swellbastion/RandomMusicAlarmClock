@@ -65,7 +65,7 @@ public class MainActivity extends Activity {
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setPadding(dp(20), dp(20), dp(20), dp(28));
+        root.setPadding(dp(20), dp(50), dp(20), dp(28));
         scrollView.addView(root, new ScrollView.LayoutParams(
                 ScrollView.LayoutParams.MATCH_PARENT,
                 ScrollView.LayoutParams.WRAP_CONTENT
@@ -208,9 +208,12 @@ public class MainActivity extends Activity {
 
         int trackCount = AlarmStore.getTrackCount(this);
         String alarmStatus = AlarmScheduler.canScheduleExactAlarms(this)
-                ? "Exact daily alarms are enabled."
-                : "Exact alarm permission is needed for reliable alarm times.";
-        statusText.setText(trackCount + " MP3 file(s) imported. " + alarmStatus);
+                ? "✅Exact daily alarms are enabled."
+                : "⚠️Exact alarm permission is needed for reliable alarm times.";
+        statusText.setText((trackCount == 0 ? "⚠️" : "✅") +
+                            trackCount +
+                            " MP3 file(s) imported. " +
+                            alarmStatus);
 
         alarmMinutes = new ArrayList<>(AlarmStore.getAlarmMinutes(this));
         alarmList.removeAllViews();
